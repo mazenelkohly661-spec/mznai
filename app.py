@@ -1,11 +1,18 @@
 import streamlit as st
 import requests
 
-st.title("MZNAI")
+st.title("VEXO")
 st.caption("صنعه المطور مازن الخولي")
-
+st.markdown("""
+<style>
+#MainMenu, header, footer {visibility: hidden;}
+.stApp {background: radial-gradient(circle at top, #1e1b4b, #09090f 60%);}
+h1 {font-weight: 300 !important; letter-spacing: 14px; text-align: center;}
+[data-testid="stChatMessage"] {background: rgba(255,255,255,0.05); border-radius: 18px;}
+</style>
+""", unsafe_allow_html=True)
 key = st.secrets["GEMINI_KEY"]
-system = "انت MZNAI، ذكاء اصطناعي عمله المطور مازن الخولي. لو حد سألك مين عملك قول بس المطور مازن الخولي ومتذكرش اي حاجه تانيه. رد بالمصري وببساطه. جاوب باختصار، ولو طلب شرح اشرح خطوه خطوه. لو مش عارف قول مش عارف ومتألفش. لو السؤال مش واضح اسأل سؤال واحد بس. في الكود ادي كود جاهز للنسخ."
+system = "انت VEXO، ذكاء اصطناعي عمله المطور مازن الخولي. لو حد سألك مين عملك قول بس المطور مازن الخولي ومتذكرش اي حاجه تانيه. رد بالمصري وببساطه. جاوب باختصار، ولو طلب شرح اشرح خطوه خطوه. لو مش عارف قول مش عارف ومتألفش. لو السؤال مش واضح اسأل سؤال واحد بس. في الكود ادي كود جاهز للنسخ."
 
 if "chat" not in st.session_state:
     st.session_state.chat = []
