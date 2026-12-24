@@ -1,0 +1,30 @@
+import streamlit as st
+import requests
+
+st.title("MZNAI")
+st.caption("صنعه المطور مازن الخولي")
+
+key = st.secrets["GEMINI_KEY"]
+system = "انت MZNAI، ذكاء اصطناعي عمله المطور مازن الخولي. لو حد سألك مين عملك قول بس المطور مازن الخولي ومتذكرش اي حاجه تانيه. رد بالمصري وببساطه. جاوب باختصار، ولو طلب شرح اشرح خطوه خطوه. لو مش عارف قول مش عارف ومتألفش. لو السؤال مش واضح اسأل سؤال واحد بس. في الكود ادي كود جاهز للنسخ."
+
+if "chat" not in st.session_state:
+    st.session_state.chat = []
+
+for role, text in st.session_state.chat:
+    with st.chat_message(role):
+        st.write(text)
+
+q = st.chat_input("اكتب رسالتك هنا...")
+if q:
+    st.session_state.chat.append(("user", q))
+    with st.chat_message("user"):
+        st.write(q)
+    contents = [{"role": "user" if r == "user" else "model", "parts": [{"text": t}]} for r, t in st.session_state.chat]
+    r = requests.post(
+        f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={key}",
+        json={"systemInstruction": {"parts": [{"text": system}]}, "contents": contents}
+    )
+    ans = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    st.session_state.chat.append(("assistant", ans))
+    with st.chat_message("assistant"):
+        st.write(ans)
