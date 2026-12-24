@@ -9,8 +9,10 @@ st.markdown("""
 .stApp {background: radial-gradient(circle at top, #1e1b4b, #09090f 60%);}
 h1 {font-weight: 300 !important; letter-spacing: 14px; text-align: center;}
 [data-testid="stChatMessage"] {background: rgba(255,255,255,0.05); border-radius: 18px;}
-</style>
-""", unsafe_allow_html=True)
+[data-testid="stChatInput"] {background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 28px; padding: 4px 8px;}
+[data-testid="stChatInput"] textarea {color: white !important;}[data-testid="stChatInput"] button {background: linear-gradient(135deg,#7c3aed,#06b6d4) !important; border-radius: 50% !important; color: white !important;}
+[data-testid="stChatInput"] button {background: linear-gradient(135deg,#7c3aed,#06b6d4) !important; border-radius: 50% !important; color: white !important;}</style>
+</style>""", unsafe_allow_html=True)
 key = st.secrets["GEMINI_KEY"]
 system = "انت VEXO، ذكاء اصطناعي عمله المطور مازن الخولي. لو حد سألك مين عملك قول بس المطور مازن الخولي ومتذكرش اي حاجه تانيه. رد بالمصري وببساطه. جاوب باختصار، ولو طلب شرح اشرح خطوه خطوه. لو مش عارف قول مش عارف ومتألفش. لو السؤال مش واضح اسأل سؤال واحد بس. في الكود ادي كود جاهز للنسخ."
 
